@@ -35,15 +35,15 @@ d = dataChest("DataChestTutorial") #sets root for this instance
 ```
 The folder "DataChestTutorial" need not already exist, it is created automatically if non-existent. From here on I will assume that the **dataChest** has been imported, the object **d** above has been instantiated, and each snippet of code has been executed in the order presented. 
 ## Folder creation and navigation methods
-### $\textbf{mkdir}()$}
-$\textbf{mkdir}()$ allows users to make new directories. Note that $\textbf{mkdir}()$ does not automatically change your working directory when a new directory is created nor would it in Linux/Unix. Let us see how it works:
-\begin{minted}{python}
+### **mkdir}()**
+**mkdir}()** allows users to make new directories. Note that **mkdir}()** does not automatically change your working directory when a new directory is created nor would it in Linux/Unix. Let us see how it works:
+```python
 d.mkdir("DummyDirectory") #creates directory if non-existent
-\end{minted}
+```
 If the directory already exists, the method simply raises an exception.
-\subsubsection{$\textbf{ls}()$}
-$\textbf{ls}()$ lists the contents, files and folders, of the working directory. Here is how its used:
-\begin{minted}{python}
+### **textbf{ls}()**
+**ls}()** lists the contents, files and folders, of the working directory. Here is how its used:
+```python
 contents = d.ls() # contents = [files, folders]
 files = contents[0] # list of all files
 folders = contents[1] # list of all folders
@@ -54,7 +54,7 @@ print "NonexistentDirectory" in folders # ==> False
 print "contents=", contents # ==> [[],["DummyDirectory"]]
 print "files=", files # ==> [] no files created thusfar
 print "folders=", folders # ==> ["DummyDirectory"]
-\end{minted}
+```
 \subsubsection{$\textbf{pwd}()$}
 $\textbf{pwd}()$ returns the path of the working directory. This method will be used in the example that follows.
 \subsubsection{$\textbf{cd}()$}
