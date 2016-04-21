@@ -42,7 +42,7 @@ d.mkdir("DummyDirectory") #creates directory if non-existent
 ```
 If the directory already exists, the method simply raises an exception.
 ### **ls()**
-**ls}()** lists the contents, files and folders, of the working directory. Here is how its used:
+**ls()** lists the contents, files and folders, of the working directory. Here is how its used:
 ```python
 contents = d.ls() # contents = [files, folders]
 files = contents[0] # list of all files
@@ -71,17 +71,17 @@ print "working directory =", d.pwd()
 d.cd("") # short-cut for moving us up to root directory
 print "working directory =", d.pwd() # root
 ```
-Note that the root directory is \texttt{DATA\_CHEST\_ROOT} + ``/'' + ``DataChestTutorial'', not simply \texttt{DATA\_CHEST\_ROOT}. This was done to avoid cluttering the root directory in which all of our datasets will be stored. Also note that $\textbf{cd}()$ accepts string and list style inputs.
-\subsection{Dataset methods}
-\subsubsection{$\textbf{createDataset}()$}
-$\textbf{createDataset}()$ is used to create datasets. It requires users to enter a name for the dataset, independent variable information, and dependent variable information. Here is a quick example of how it is used:
-\begin{minted}{python}
+Note that the root directory is **DATA_CHEST_ROOT** + "/" + "DataChestTutorial", not simply **DATA_CHEST_ROOT**. This was done to avoid cluttering the root directory in which all of our datasets will be stored. Also note that **cd()** accepts string and list style inputs.
+## Dataset methods
+### **createDataset()**
+**createDataset()** is used to create datasets. It requires users to enter a name for the dataset, independent variable information, and dependent variable information. Here is a quick example of how it is used:
+```python
 d.createDataset("voltageTimeSeries", 
 		[("ind1", [1], "float64", "s")], 
 		[("dep1", [1], "float64", "V")]
 		)
-\end{minted}
-Lets have a look at the arguments. The first argument ``voltageTimeSeries'' is the name of the dataset. This string must contain valid filename characters only. The second argument [("ind1", [1], "float64", "S")] is a list of independent variable information. If you had multiple independent variables, this list would have multiple tuple entries, one tuple per independent variable. Each tuple contains variable information, in particular a name (\mintinline{python}{"ind1"}), shape (\mintinline{python}{[1]}), type (\mintinline{python}{"float64"}), and units (\mintinline{python}{"s"}). The third argument is the analog of this but for dependent variables. 
+```
+Lets have a look at the arguments. The first argument "voltageTimeSeries" is the name of the dataset. This string must contain valid filename characters only. The second argument [("ind1", [1], "float64", "S")] is a list of independent variable information. If you had multiple independent variables, this list would have multiple tuple entries, one tuple per independent variable. Each tuple contains variable information, in particular a name (\mintinline{python}{"ind1"}), shape (\mintinline{python}{[1]}), type (\mintinline{python}{"float64"}), and units (\mintinline{python}{"s"}). The third argument is the analog of this but for dependent variables. 
 
 While scalar data is very common, it pays to allow for other shapes of data to be stored. For example, suppose you were interested in looking at the dependence of some transmission measurement as a function of gate bias on some device. So you fix a gate bias, take a transmission measurement, then you fix a new gate bias, take a transmission measurement and so on. At the end of the day you have a dataset that is a collection of scalars (the gate biases) and arrays (the transmission waveforms). This type of data could be saved by creating the following dataset:
 \begin{minted}{python}
