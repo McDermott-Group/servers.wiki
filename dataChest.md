@@ -33,9 +33,9 @@ into terminal and instantiate a dataChest object as follows:
 from dataChest import *
 d = dataChest("DataChestTutorial") #sets root for this instance
 ```
-The folder "DataChestTutorial" need not already exist, it is created automatically if non-existent. From here on I will assume that the \textbf{dataChest} has been imported, the object \textbf{d} above has been instantiated, and each snippet of code has been executed in the order presented. 
-\subsection{Folder creation and navigation methods}
-\subsubsection{$\textbf{mkdir}()$}
+The folder "DataChestTutorial" need not already exist, it is created automatically if non-existent. From here on I will assume that the **dataChest** has been imported, the object **d** above has been instantiated, and each snippet of code has been executed in the order presented. 
+## Folder creation and navigation methods
+### $\textbf{mkdir}()$}
 $\textbf{mkdir}()$ allows users to make new directories. Note that $\textbf{mkdir}()$ does not automatically change your working directory when a new directory is created nor would it in Linux/Unix. Let us see how it works:
 \begin{minted}{python}
 d.mkdir("DummyDirectory") #creates directory if non-existent
