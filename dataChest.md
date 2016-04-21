@@ -84,14 +84,14 @@ d.createDataset("voltageTimeSeries",
 Lets have a look at the arguments. The first argument "voltageTimeSeries" is the name of the dataset. This string must contain valid filename characters only. The second argument [("ind1", [1], "float64", "S")] is a list of independent variable information. If you had multiple independent variables, this list would have multiple tuple entries, one tuple per independent variable. Each tuple contains variable information, in particular a name (``"ind1"``), shape (``[1]``), type (``"float64"``), and units (``"s"``). The third argument is the analog of this but for dependent variables. 
 
 While scalar data is very common, it pays to allow for other shapes of data to be stored. For example, suppose you were interested in looking at the dependence of some transmission measurement as a function of gate bias on some device. So you fix a gate bias, take a transmission measurement, then you fix a new gate bias, take a transmission measurement and so on. At the end of the day you have a dataset that is a collection of scalars (the gate biases) and arrays (the transmission waveforms). This type of data could be saved by creating the following dataset:
-\begin{minted}{python}
+```python
 d.createDataset("newDataShape", 
 		[("GateBias", [1], "float64", "V"),
 		 ("Frequency", [1000], "float64", "Hz")],  
 		[("Transmission", [1000], "complex128", "dB")]
 		)
-\end{minted}
-where we now have a shape of \mintinline{python}{[1000]}. This really generalizes our notion of `variables' to something that can take on arbitrary shape. Shapes are then just lists which specify the dimensionality of an N-dimensional array. For example $3\text{x}3$ matrix would have shape \mintinline{python}{[3,3]} where as a 1000 point waveform (1D array) has shape \mintinline{python}{[1000]}. 
+```
+where we now have a shape of ``[1000]``. This really generalizes our notion of 'variables' to something that can take on arbitrary shape. Shapes are then just lists which specify the dimensionality of an N-dimensional array. For example **3x3** matrix would have shape ``[3,3]`` where as a 1000 point waveform (1D array) has shape ``[1000]``. 
 
 The data type specifies the type of data that makes up the elements of these N-dimensional arrays. Acceptable data types are given in the following table:
 
