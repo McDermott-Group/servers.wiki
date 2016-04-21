@@ -25,15 +25,15 @@ After you save these changes, run
 source .bash_profile
 ```
 to make your changes take effect. Now type
-\begin{minted}{bash}
+```bash
 python
-\end{minted}
+```
 into terminal and instantiate a dataChest object as follows:
-\begin{minted}{python}
+```python
 from dataChest import *
 d = dataChest("DataChestTutorial") #sets root for this instance
-\end{minted}
-The folder ``DataChestTutorial'' need not already exist, it is created automatically if non-existent. From here on I will assume that the \textbf{dataChest} has been imported, the object \textbf{d} above has been instantiated, and each snippet of code has been executed in the order presented. 
+```
+The folder "DataChestTutorial" need not already exist, it is created automatically if non-existent. From here on I will assume that the \textbf{dataChest} has been imported, the object \textbf{d} above has been instantiated, and each snippet of code has been executed in the order presented. 
 \subsection{Folder creation and navigation methods}
 \subsubsection{$\textbf{mkdir}()$}
 $\textbf{mkdir}()$ allows users to make new directories. Note that $\textbf{mkdir}()$ does not automatically change your working directory when a new directory is created nor would it in Linux/Unix. Let us see how it works:
