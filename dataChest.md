@@ -1,5 +1,5 @@
 # Introduction
-The dataChest is a Python library written for storing and retrieving datasets. It enforces good user habits while remaining flexible enough to deal with data of virtually any type or shape. In this document, I will briefly describe all of the methods this class has to offer. I will then formalize our definitions of 1D and 2D datasets while providing examples of how to enter each of the types that we discuss.
+The _dataChest_ is a Python library written for storing and retrieving datasets. It enforces good user habits while remaining flexible enough to deal with data of virtually any type or shape. In this document, I will briefly describe all of the methods this class has to offer. I will then formalize our definitions of 1D and 2D datasets while providing examples of how to enter each of the types that we discuss.
 
 # Overview of functionality
 The dataChest has a small number of public methods which can be broken up into three categories: i) Folder Creation and Navigation methods, ii) Dataset methods, and iii) Parameter methods. The Folder Creation and Navigation methods give users basic tools for navigating and creating directories. The Dataset methods allow users to create new datasets, open existing datasets, and fetch stored data. Parameter methods allow users to attach additional information, `parameters', to a dataset. 
