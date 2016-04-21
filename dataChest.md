@@ -10,3 +10,6 @@ cd $HOME
 ls -a
 ```
 This will list all of the contents within your home directory, including hidden files. You should see a file called ***.bash_profile*** (or ***.profile*** for older macs). Now type
+```bash
+nano .bash_profile
+```
