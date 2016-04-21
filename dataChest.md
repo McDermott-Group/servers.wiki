@@ -35,13 +35,13 @@ d = dataChest("DataChestTutorial") #sets root for this instance
 ```
 The folder "DataChestTutorial" need not already exist, it is created automatically if non-existent. From here on I will assume that the **dataChest** has been imported, the object **d** above has been instantiated, and each snippet of code has been executed in the order presented. 
 ## Folder creation and navigation methods
-### **mkdir}()**
-**mkdir}()** allows users to make new directories. Note that **mkdir}()** does not automatically change your working directory when a new directory is created nor would it in Linux/Unix. Let us see how it works:
+### **mkdir()**
+**mkdir()** allows users to make new directories. Note that **mkdir()** does not automatically change your working directory when a new directory is created nor would it in Linux/Unix. Let us see how it works:
 ```python
 d.mkdir("DummyDirectory") #creates directory if non-existent
 ```
 If the directory already exists, the method simply raises an exception.
-### **textbf{ls}()**
+### **ls()**
 **ls}()** lists the contents, files and folders, of the working directory. Here is how its used:
 ```python
 contents = d.ls() # contents = [files, folders]
@@ -55,11 +55,11 @@ print "contents=", contents # ==> [[],["DummyDirectory"]]
 print "files=", files # ==> [] no files created thusfar
 print "folders=", folders # ==> ["DummyDirectory"]
 ```
-\subsubsection{$\textbf{pwd}()$}
-$\textbf{pwd}()$ returns the path of the working directory. This method will be used in the example that follows.
-\subsubsection{$\textbf{cd}()$}
-$\textbf{cd}()$ is used to change the working directory. Try running this:
-\begin{minted}{python}
+### **pwd()**
+**pwd()** returns the path of the working directory. This method will be used in the example that follows.
+### **cd()**
+**cd()** is used to change the working directory. Try running this:
+```python
 print "working directory =", d.pwd() # prints working directory
 d.cd("DummyDirectory") # move to folder just created
 print "working directory =", d.pwd()
@@ -70,7 +70,7 @@ d.cd(["DummyDirectory", "DummySubDirectory"]) # list style input
 print "working directory =", d.pwd()
 d.cd("") # short-cut for moving us up to root directory
 print "working directory =", d.pwd() # root
-\end{minted}
+```
 Note that the root directory is \texttt{DATA\_CHEST\_ROOT} + ``/'' + ``DataChestTutorial'', not simply \texttt{DATA\_CHEST\_ROOT}. This was done to avoid cluttering the root directory in which all of our datasets will be stored. Also note that $\textbf{cd}()$ accepts string and list style inputs.
 \subsection{Dataset methods}
 \subsubsection{$\textbf{createDataset}()$}
