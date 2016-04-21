@@ -9,3 +9,4 @@ Before we begin with any examples of how to use these methods, we must set up tw
 cd $HOME
 ls -a
 ```
+This will list all of the contents within your home directory, including hidden files. You should see a file called ***.bash_profile*** (or ***.profile*** for older macs). Now type
