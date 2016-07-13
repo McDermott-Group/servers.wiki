@@ -128,7 +128,7 @@ print depVarsList # list of dependent vars
 # ==> [("Transmission", [1000], "complex128", "dB")]
 ```
 ###addData()
-```addData()``` is used for adding data to a newly1 created dataset. Run the following:
+```addData()``` is used for adding data to a newly created dataset. Run the following:
 ```python
 d.createDataset("someDataset",
                 [("ind1", [1], "float64", "s")],
@@ -137,3 +137,41 @@ d.createDataset("someDataset",
 d.addData([[1.0, 2.0+1j*2.0]]) #add 1 row
 d.addData([[2.0, 4.0+1j*4.0],[3.0, 6.0+1j*6.0]]) #add 2 rows
 ```
+It is worth noting that only one dataset can be opened per dataChest object, meaning that if you wanted to create and add to multiple datasets at once, each dataset would require its own dataChest object. Here is an example of how to do precisely this:
+```python
+d1 = dataChest("ParallelWrites")
+d2 = dataChest("ParallelWrites")
+d1.createDataset("Dataset1",
+                [("LoggerTime", [1], "utc_datetime", "")],
+                [("ColdStageTemp", [1], "float64", "K")]
+                )
+d2.createDataset("Dataset2",
+                [("time", [1], "float64", "s")],
+                [("voltage", [1], "float64", "V")]
+                )
+d1.addData([[dStamp.utcNowFloat(), 21.2e-3]]) # write to one 
+d2.addData([[1.0, 2.0]]) # then to the other
+d1.addData([[dStamp.utcNowFloat(), 19.4e-3]]) # repeat 
+d2.addData([[2.0, 4.0]])
+```
+###getData()
+```getData()``` is used for retrieving data from an open dataset. Whether this dataset was newly created or recently re-opened for inspection is immaterial. Assuming we carried out the example above let’s run the following code
+```python
+
+data = d.getData() #fetch all data from "someDataset" data # all entries
+data[0] # ==> [ 1.+0.j 2.+2.j]
+data[1] # ==> [ 2.+0.j 4.+4.j]
+data[2] # ==> [ 3.+0.j 6.+6.j]
+```
+
+There may be situations in which a user wishes to fetch a subset of the available data as opposed to the all or nothing style shown above. The ```getData()``` method permits such behavior in a manner similar to how arrays are sliced. Here are some examples:
+```python
+d.getData(0) # first element 
+d.getData(1) # second element 
+d.getData(-1) # last element
+d.getData(-2) # second to last element 
+d.getData(None, 2) # equivalent to [:2] 
+d.getData(1, None) # equivalent to [1:]
+```
+Basically, ```None``` as the first (last) argument plays the role of blank followed by (preceded by) a colon in the usual list slicing syntax.
+
