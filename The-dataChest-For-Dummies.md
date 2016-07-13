@@ -236,5 +236,5 @@ While the overview of user-end functionality may have been helpful, it will prov
 ##1D data
 By 1D data, we mean a dataset with one independent variable and m dependent variables where $m ≥ 1$. Loosely speaking, this captures what it means to be a 1D dataset entirely. In what follows, I will motivate the two most commonly encountered types of 1D data.
 ```tex
-a = b
+\alpha = b
 ```
