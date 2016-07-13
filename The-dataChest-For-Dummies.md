@@ -228,4 +228,5 @@ print d.getParameter("DummyParam") # ==> "blah"
 Here is how it works:
 ```python
 print d.getParameterList()
+# ==> ['Who', 'Time', 'Base Temp', 'DummyParam']
 ```
