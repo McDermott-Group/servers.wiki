@@ -89,3 +89,41 @@ d.createDataset("newDataShape",
                 [("Transmission", [1000], "complex128", "dB")]
                 )
 ```
+where we now have a shape of ```[1000]```. This generalizes our notion of ‘variables’ to arrays with arbitrary dimensions. Shapes are then just lists which specify the dimensionality of an N-dimensional array. For example 3x3 matrix would have shape ```[3,3]``` where as a 1000 point waveform (1D array) has shape ```[1000]```. It is important to note that that the entries of these N-dimensional arrays must be homogenous, meaning that you cannot have strings in the first row, complex variables in the second, and long unsigned ints in the third.
+
+The data type specifies the type of data that makes up the elements of these N-dimensional arrays. Acceptable data types are given in the following table:
+
+INSERT TYPES TABLE HERE
+
+The data type ```"utc_datetime"``` deserves some special attention. UTC, which stands for Coordinated Universal Time, is the primary time standard by which the world regulates clocks and time. Although this may seem like overkill, it was chosen to eliminate any and all ambiguity that may be intro- duced when it comes to storing datetimes in your datasets. Here is how you generate the current ```"utc_datetime"```:
+```python
+
+from dateStamp import * # helper class for dataChest
+dStamp = dateStamp() # instantiation
+utcFloat = dStamp.utcNowFloat()
+print "utcFloat=", utcFloat # ==> current UTC time as a float
+```
+Note this has microsecond timing resolution.
+
+###getDatasetName()
+```getDatasetName()``` returns the name of the current dataset.
+```python
+datasetName = d.getDatasetName()
+print "datasetName=", datasetName #dateStamp+"_"+"newDataShape.hdf5"
+```
+Note that a dateStamp is appended to the front of the name you provided ```createDataset()``` with on your most recent call. This dateStamp plus the name provided to ```createDataset()``` make up the actual name of the dataset on disk. This dateStamp makes the filename unique while preserving the chronological order in which the dataset was created with respect to others in the same folder.
+
+###getVariables()
+```getVariables()``` returns a list of independent and dependent variables lists as
+they were given when the dataset was created. Try the following:
+```python
+varsList = d.getVariables()
+indepVarsList = varsList[0]
+depVarsList = varsList[1]
+
+print indepVarsList # list of independent vars 
+# ==> [("GateBias", [1], "float64", "s"),
+# ("Frequency", [1000], "float64", "Hz")] 
+print depVarsList # list of dependent vars
+# ==> [("Transmission", [1000], "complex128", "dB")]
+```
