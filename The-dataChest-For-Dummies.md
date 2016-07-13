@@ -5,7 +5,7 @@ The dataChest is a Python library written for storing and retrieving datasets. I
 The dataChest has a small number of public methods which can be broken up into three categories: i) Folder Creation and Navigation methods, ii) Dataset methods, and iii) Parameter methods. The Folder Creation and Navigation methods give users basic tools for navigating and creating directories. The Dataset methods allow users to create new datasets, open existing datasets, and fetch stored data. Parameter methods allow users to attach additional information, 'parameters', to a dataset.
 
 Before we begin with any examples of how to use these methods, we must set up two environment variables: **DATA_CHEST_ROOT** and **PYTHONPATH**. The **DATA_CHEST_ROOT** will provide the dataChest with the starting location (root directory) in which all folders and datasets created with the dataChest will be placed. Make sure that this location exists before you attempt to run the Python code examples. The **PYTHONPATH** enviroment variable points to the lo- cation of the servers repository where the dataChest is located. By creating this environment variable, you will be able to import dataChest from any directory. If you are working on a mac, open up terminal and type:
-```
+```unix
 cd $HOME ls -a
 ```
 This will list all of the contents within your home directory, including hidden files. You should see a file called **.bash_profile** (or **.profile** for older macs). Now type:
