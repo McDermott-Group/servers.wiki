@@ -19,3 +19,11 @@ export DATA_CHEST_ROOT
 PYTHONPATH=${PYTHONPATH}:$HOME/Desktop/Repositories/servers/dataChest
 export PYTHONPATH
 ```
+After you save these changes, run
+```sh
+source .bash_profile
+```
+to make your changes take effect. Now type
+```sh
+python
+```
