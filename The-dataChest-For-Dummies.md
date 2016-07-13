@@ -134,3 +134,6 @@ d.createDataset("someDataset",
                 [("ind1", [1], "float64", "s")],
                 [("dep1", [1], "complex128", "V")]
                 )
+d.addData([[1.0, 2.0+1j*2.0]]) #add 1 row
+d.addData([[2.0, 4.0+1j*4.0],[3.0, 6.0+1j*6.0]]) #add 2 rows
+```
