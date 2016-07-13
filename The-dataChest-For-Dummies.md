@@ -69,4 +69,4 @@ print "working directory =", d.pwd()
 d.cd("") # short-cut for moving us up to root directory
 print "working directory =", d.pwd() # root
 ```
-Note that the root directory is ```DATA_CHEST_ROOT + “/” + “DataChestTutorial”```, not simply the **DATA_CHEST_ROOT** environment variable.
+Note that the root directory is ```DATA_CHEST_ROOT + “/” + “DataChestTutorial”```, not simply the **DATA_CHEST_ROOT** environment variable. This was done to avoid cluttering the root directory in which all of our datasets will be stored. Also note that ```cd()``` accepts string and list style inputs.
