@@ -214,3 +214,12 @@ d.addParameter("DummyParam", 14) #raises an exception
 d.addParameter("DummyParam", 13, overwrite = True) 
 d.addParameter("DummyParam", "blah", overwrite = True)
 ```
+###getParameter()
+```getParameter()``` is used for retrieving the value of an existing parameter. Here
+is how it works:
+```python
+print d.getParameter("Who") # ==> "Mike Jones" 
+print d.getParameter("Time") # ==> "Goon Time" 
+print d.getParameter("Base Temp") # ==> -13.789 
+print d.getParameter("DummyParam") # ==> "blah"
+```
