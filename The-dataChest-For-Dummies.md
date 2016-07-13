@@ -12,3 +12,4 @@ This will list all of the contents within your home directory, including hidden 
 ```
 nano .bash_profile
 ```
+which will open a text editor for modifying this file. Once opened enter the following two lines:
