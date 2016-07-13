@@ -1,0 +1,2 @@
+#Introduction
+The dataChest is a Python library written for storing and retrieving datasets. It enforces good user habits while remaining flexible enough to deal with data of virtually any type or shape. In this document, I will briefly describe all of the methods this class has to offer. I will then formalize our definitions of 1D and 2D datasets while providing examples of how to enter each of the types that we discuss.
