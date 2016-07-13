@@ -37,3 +37,13 @@ The folder "DataChestTutorial" need not already exist, it is created automatical
 d.mkdir("DummyDirectory") #creates directory if non-existent 
 ```
 If the directory already exists, the method simply raises an exception.
+###ls()
+```ls()``` lists the contents, files and folders, of the working directory. Here is how
+its used:
+```python
+contents = d.ls() # contents = [files, folders] files = contents[0] # list of all files
+folders = contents[1] # list of all folders
+print "DummyDirectory" in folders # ==> True
+print "NonexistentDirectory" in folders # ==> False
+print "contents=", contents # ==> [[],["DummyDirectory"]] print "files=", files # ==> [] no files created thusfar print "folders=", folders # ==> ["DummyDirectory"]
+```
