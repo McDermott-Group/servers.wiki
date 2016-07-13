@@ -230,3 +230,5 @@ Here is how it works:
 print d.getParameterList()
 # ==> ['Who', 'Time', 'Base Temp', 'DummyParam']
 ```
+#Canonical Datasets
+While the overview of user-end functionality may have been helpful, it will prove useful to go over some examples of how to create and add to some of the most commonly encountered types of datasets. For each type of data, I will provide motivation for the definition and then an example of how to add it to the dataChest.
