@@ -70,3 +70,13 @@ d.cd("") # short-cut for moving us up to root directory
 print "working directory =", d.pwd() # root
 ```
 Note that the root directory is ```DATA_CHEST_ROOT + “/” + “DataChestTutorial”```, not simply the **DATA_CHEST_ROOT** environment variable. This was done to avoid cluttering the root directory in which all of our datasets will be stored. Also note that ```cd()``` accepts string and list style inputs.
+##Dataset methods
+###createDataset()
+```createDataset()``` is used to create datasets. It requires users to enter a name for the dataset, independent variable information, and dependent variable in- formation. Here is a quick example of how it is used:
+```python
+d.createDataset("voltageTimeSeries",
+                [("ind1", [1], "float64", "s")],
+                [("dep1", [1], "float64", "V")]
+                )
+```
+Lets have a look at the arguments. The first argument ```“voltageTimeSeries”``` is the name of the dataset. This string must contain valid filename characters only. The second argument ```[("ind1", [1], "float64", "S")]``` is a list of indepen- dent variable information. If you had multiple independent variables, this list would contain multiple tuple entries, one tuple per independent variable. For ex- ample ```[("ind1", [1], "float64", "S"),("ind2", [1], "float64", "S")]``` would be what this list looks like for two independent variables. Each tuple con- tains information about a specific variable, in particular a name (```"ind1"```), shape (```[1]```), type (```"float64"```), and units (```"s"```). The third argument is the analog of this but for dependent variables.
