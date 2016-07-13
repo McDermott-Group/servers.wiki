@@ -175,3 +175,16 @@ d.getData(1, None) # equivalent to [1:]
 ```
 Basically, ```None``` as the first (last) argument plays the role of blank followed by (preceded by) a colon in the usual list slicing syntax.
 
+###openDataset()
+```openDataset()``` is used for opening existing, i.e. datasets that were already created and are no longer the current dataset with respect to the dataChest object of interest, take ```d``` for example. Let’s run the following:
+```python
+currentDataset = d.getDatasetName() # get current dataset name print currentDataset
+d.createDataset("someName", # this is now the current dataset
+                [("ind1", [1], "float64", "Seconds")], 
+                [("dep1", [1], "float64", "Volts")]
+                ) #create new dataset
+print d.getDatasetName() # name differs from currentDataset 
+d.openDataset(currentDataset) # reopens the previous dataset print d.getDatasetName() # currentDataset
+d.addData([[4.0, 8.0+1j*8.0]]) #raises exception
+print d.getData() # prints data from old dataset
+```
