@@ -54,3 +54,18 @@ print "folders=", folders
 ```
 ###pwd()
 ```pwd()``` returns the path of the working directory. This method will be used in the example that follows.
+###cd()
+```cd()``` is used to change the working directory. Try running this:
+```python
+print "working directory =", d.pwd() 
+# prints working directory 
+d.cd("DummyDirectory") # move to folder just created
+print "working directory =", d.pwd() 
+d.mkdir("DummySubDirectory") # created within "Dummy Directory" 
+d.cd("..") # bumps us up 1 directory placing us in root
+print "working directory =", d.pwd()
+d.cd(["DummyDirectory", "DummySubDirectory"]) # list style input 
+print "working directory =", d.pwd()
+d.cd("") # short-cut for moving us up to root directory
+print "working directory =", d.pwd() # root
+```
