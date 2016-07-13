@@ -27,3 +27,4 @@ to make your changes take effect. Now type
 ```sh
 python
 ```
+into terminal and instantiate a dataChest object as follows:
