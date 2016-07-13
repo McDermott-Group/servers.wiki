@@ -32,5 +32,8 @@ The folder "DataChestTutorial" need not already exist, it is created automatical
 
 ##Folder creation and navigation methods
 ###mkdir()
-mkdir() allows users to make new directories. Note that mkdir() does not automatically change your working directory when a new directory is created nor would it in Linux/Unix. Let us see how it works:
-d.mkdir("DummyDirectory") #creates directory if non-existent If the directory already exists, the method simply raises an exception.
+```mkdir()``` allows users to make directories. Note that ```mkdir()``` does not automatically change your working directory when a new directory is created nor would it in Linux/Unix. Let us see how it works:
+```python
+d.mkdir("DummyDirectory") #creates directory if non-existent 
+```
+If the directory already exists, the method simply raises an exception.
