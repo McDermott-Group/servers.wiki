@@ -28,4 +28,4 @@ to make your changes take effect. Now type python into Terminal and instantiate 
 from dataChest import *
 d = dataChest("DataChestTutorial") #sets root for this instance
 ```
-The folder "DataChestTutorial" need not already exist, it is created automatically if non-existent. From here on I will assume that the dataChest has been imported, the object ```python d ``` above has been instantiated, and each snippet of code has been executed in the order presented.
+The folder "DataChestTutorial" need not already exist, it is created automatically if non-existent. From here on I will assume that the dataChest has been imported, the object ```d``` above has been instantiated, and each snippet of code has been executed in the order presented.
