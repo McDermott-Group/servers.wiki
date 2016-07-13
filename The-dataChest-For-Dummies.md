@@ -223,3 +223,9 @@ print d.getParameter("Time") # ==> "Goon Time"
 print d.getParameter("Base Temp") # ==> -13.789 
 print d.getParameter("DummyParam") # ==> "blah"
 ```
+###getParameterList()
+```getParameterList()``` is used for retrieving a list of all available parameters.
+Here is how it works:
+```python
+print d.getParameterList()
+```
