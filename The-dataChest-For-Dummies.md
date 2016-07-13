@@ -80,3 +80,12 @@ d.createDataset("voltageTimeSeries",
                 )
 ```
 Lets have a look at the arguments. The first argument ```“voltageTimeSeries”``` is the name of the dataset. This string must contain valid filename characters only. The second argument ```[("ind1", [1], "float64", "S")]``` is a list of indepen- dent variable information. If you had multiple independent variables, this list would contain multiple tuple entries, one tuple per independent variable. For ex- ample ```[("ind1", [1], "float64", "S"),("ind2", [1], "float64", "S")]``` would be what this list looks like for two independent variables. Each tuple con- tains information about a specific variable, in particular a name (```"ind1"```), shape (```[1]```), type (```"float64"```), and units (```"s"```). The third argument is the analog of this but for dependent variables.
+
+While scalar data is very common, it pays to allow for other shapes of data to be stored. For example, suppose you were interested in looking at the de- pendence of some transmission measurement as a function of flux bias on some device. So you fix a flux bias, take a transmission measurement, then you fix a new flux bias, take a transmission measurement and so on. At the end of the day you have a dataset that is a collection of scalars (the flux biases) and arrays (the transmission waveforms). This type of data could be saved by creating the following dataset:
+```python
+d.createDataset("newDataShape",
+                [("GateBias", [1], "float64", "V"),
+                 ("Frequency", [1000], "float64", "Hz")],
+                [("Transmission", [1000], "complex128", "dB")]
+                )
+```
