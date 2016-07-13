@@ -23,8 +23,8 @@ After you save these changes, run
 ```sh
 source .bash_profile
 ```
-to make your changes take effect. Now type
-```sh
-python
+to make your changes take effect. Now type python into Terminal and instantiate a dataChest object as follows:
+```python
+from dataChest import *
+d = dataChest("DataChestTutorial") #sets root for this instance
 ```
-into terminal and instantiate a dataChest object as follows:
