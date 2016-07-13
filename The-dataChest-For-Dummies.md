@@ -233,4 +233,5 @@ print d.getParameterList()
 #Canonical Datasets
 While the overview of user-end functionality may have been helpful, it will prove useful to go over some examples of how to create and add to some of the most commonly encountered types of datasets. For each type of data, I will provide motivation for the definition and then an example of how to add it to the dataChest.
 
-By 1D data, we mean a dataset with one independent variable and m dependent variables where m ≥ 1. Loosely speaking, this captures what it means to be a 1D dataset entirely. In what follows, I will motivate the two most commonly encountered types of 1D data.
+##1D data
+By 1D data, we mean a dataset with one independent variable and m dependent variables where $$m ≥ 1$$. Loosely speaking, this captures what it means to be a 1D dataset entirely. In what follows, I will motivate the two most commonly encountered types of 1D data.
