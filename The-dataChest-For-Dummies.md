@@ -127,3 +127,10 @@ print indepVarsList # list of independent vars
 print depVarsList # list of dependent vars
 # ==> [("Transmission", [1000], "complex128", "dB")]
 ```
+###addData()
+```addData()``` is used for adding data to a newly1 created dataset. Run the following:
+```python
+d.createDataset("someDataset",
+                [("ind1", [1], "float64", "s")],
+                [("dep1", [1], "complex128", "V")]
+                )
