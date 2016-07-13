@@ -188,3 +188,29 @@ d.openDataset(currentDataset) # reopens the previous dataset print d.getDatasetN
 d.addData([[4.0, 8.0+1j*8.0]]) #raises exception
 print d.getData() # prints data from old dataset
 ```
+```openDataset()``` does not allow users to use ```addData()``` by default. This was done purposefully so that datasets are not unintentionally written to when a user is being sloppy in software. If a user would like to add data2 to an existing dataset, they must call ```openDataset()``` with an optional parameter specifying that they would like modification privileges as follows:
+```python
+currentDataset = d.getDatasetName() #get current dataset name 
+d.createDataset("someName", # this is now current dataset
+                [("ind1", [1], "float64", "Seconds")], 
+                [("dep1", [1], "float64", "Volts")]
+                ) #create new dataset
+d.openDataset(currentDataset, modify = True) #write/read access 
+d.addData([[4.0, 8.0+1j*8.0]]) #add to an old dataset with modify = True
+```
+##Parameter methods
+###addParameter()
+```addParameter()``` is used for appending parameters to the current dataset. Here
+is how it works:
+```python
+d.addParameter("Who", "Mike Jones") 
+d.addParameter("Time", "Goon Time") 
+d.addParameter("Base Temp", -13.789) #et cetera
+```
+If a user attempts to add a parameter that already exists, this method will throw an exception. If a user would like to overwrite an existing parameter with a new value, even new types are allowed, then they must opt for overwrite privileges using the following syntax:
+```python
+d.addParameter("DummyParam", 11) 
+d.addParameter("DummyParam", 14) #raises an exception 
+d.addParameter("DummyParam", 13, overwrite = True) 
+d.addParameter("DummyParam", "blah", overwrite = True)
+```
