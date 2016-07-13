@@ -45,5 +45,10 @@ contents = d.ls() # contents = [files, folders] files = contents[0] # list of al
 folders = contents[1] # list of all folders
 print "DummyDirectory" in folders # ==> True
 print "NonexistentDirectory" in folders # ==> False
-print "contents=", contents # ==> [[],["DummyDirectory"]] print "files=", files # ==> [] no files created thusfar print "folders=", folders # ==> ["DummyDirectory"]
+print "contents=", contents 
+# ==> [[],["DummyDirectory"]] 
+print "files=", files 
+# ==> [] no files created thusfar 
+print "folders=", folders 
+# ==> ["DummyDirectory"]
 ```
