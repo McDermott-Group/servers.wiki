@@ -52,3 +52,5 @@ print "files=", files
 print "folders=", folders 
 # ==> ["DummyDirectory"]
 ```
+###pwd()
+```pwd()``` returns the path of the working directory. This method will be used in the example that follows.
